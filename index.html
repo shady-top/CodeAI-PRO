@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeAI PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090914;color:white;
+ font-family:Arial,sans-serif;padding:20px;
+}
+main{max-width:750px;margin:50px auto}
+h1{color:#a78bfa;font-size:38px}
+.card{
+ background:#151528;border:1px solid #39305e;
+ border-radius:18px;padding:22px;margin-top:20px;
+}
+input,select,button{
+ width:100%;padding:14px;margin-top:12px;
+ border-radius:10px;border:1px solid #514477;
+ background:#101020;color:white;font-size:16px;
+}
+button{background:#7545df;border:0;font-weight:bold}
+button:active{opacity:.8}
+#result{white-space:pre-wrap;line-height:1.6}
+small{color:#aaa}
+</style>
+</head>
+<body>
+<main>
+<h1>⚡ CodeAI PRO</h1>
+<p>Автоматический помощник по информатике</p>
+
+<div class="card">
+<h2>Выбор заданий</h2>
+<label>Курс</label>
+<select id="course">
+<option>ДП Кириенко — Python</option>
+</select>
+
+<label>Номер темы</label>
+<select id="topic">
+<script>
+for(let i=1;i<=16;i++){
+ document.write(`<option value="${i}">Тема ${i}</option>`);
+}
+</script>
+</select>
+
+<button onclick="loadTasks()">Найти задания</button>
+</div>
+
+<div class="card">
+<h2>Результаты</h2>
+<p id="status">Ожидание команды...</p>
+<div id="result"></div>
+</div>
+</main>
+
+<script>
+async function loadTasks(){
+ const topic=document.getElementById('topic').value;
+ const status=document.getElementById('status');
+ const result=document.getElementById('result');
+
+ status.textContent='Подготовка поиска...';
+ result.textContent='';
+
+ try{
+  const url='https://informatics.mccme.ru/';
+  status.textContent='Открой сайт Informatics и выбери курс ДП Кириенко, тему '+topic+'. Для получения точных заданий потребуется подключить модуль чтения заданий.';
+  result.textContent='Пока автоматический поиск не подключён. Следующий этап — подключение сервера и бесплатной ИИ-модели.';
+ }catch(e){
+  status.textContent='Ошибка: '+e.message;
+ }
+}
+</script>
+</body>
+</html>
